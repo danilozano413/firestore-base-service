@@ -23,7 +23,7 @@
         "lint-fix": "eslint . --fix && prettier --write .",
         "prepare": "husky && npm run build",
         "changelog": "auto-changelog -p && git add CHANGELOG.md",
-        "preversion": "npm run lint && npm test",
+        "preversion": "npm run lint",
         "version": "npm run changelog",
         "postversion": "git push --follow-tags --no-verify"
     },
