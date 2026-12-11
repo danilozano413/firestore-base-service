@@ -1,1 +1,1 @@
-export * from './item.interface';
+export * from './item.interface.js';
