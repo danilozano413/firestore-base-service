@@ -18,9 +18,10 @@
     ],
     "scripts": {
         "build": "tsc -p tsconfig.json",
-        "prepare": "npm run build",
         "test": "npm run build && npx -y firebase-tools emulators:exec --only firestore --project demo-test \"node --test test/*.test.mjs\"",
-        "release": "np"
+        "prepare": "husky && npm run build",
+        "preversion": "npm test",
+        "postversion": "git push --follow-tags --no-verify && npm publish"
     },
     "repository": {
         "type": "git",
@@ -49,8 +50,11 @@
         "@angular/compiler": "^22.3.3",
         "@angular/core": "^22.0.0",
         "@angular/fire": "^22.0.0",
+        "@commitlint/cli": "^21.3.0",
+        "@commitlint/config-angular": "^21.3.0",
+        "@commitlint/config-conventional": "^21.3.0",
         "firebase": "^12.19.0",
-        "np": "^12.1.1",
+        "husky": "^9.1.7",
         "rxjs": "~7.8.0",
         "typescript": "~6.0.0"
     },
