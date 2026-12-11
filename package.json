@@ -21,7 +21,7 @@
         "test": "npm run build && npx -y firebase-tools emulators:exec --only firestore --project demo-test \"node --test test/*.test.mjs\"",
         "prepare": "husky && npm run build",
         "preversion": "npm test",
-        "postversion": "git push --follow-tags --no-verify && npm publish"
+        "postversion": "git push --follow-tags --no-verify"
     },
     "repository": {
         "type": "git",
