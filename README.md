@@ -58,16 +58,16 @@ await tasks.deleteItem(task.id);
 
 ## Methods
 
-| Method | Returns | Description |
-| --- | --- | --- |
-| `getItem(id)` | `Promise<T \| undefined>` | Current value of an item, `undefined` when it does not exist |
-| `getItems()` | `Promise<T[]>` | Current items of the collection |
-| `getItemObservable(id)` | `Observable<T \| undefined>` | Emits the item every time it changes |
-| `getItemsObservable()` | `Observable<T[]>` | Emits the collection every time an item changes |
-| `addItem(item)` | `Promise<Partial<T>>` | Creates the item with a generated id and sets it on the returned item |
-| `updateItem(item)` | `Promise<Partial<T>>` | Replaces the stored item that has the same `id` |
-| `setItem(item)` | `Promise<Partial<T>>` | `addItem` when the item has no `id`, `updateItem` otherwise |
-| `deleteItem(id)` | `Promise<void>` | Deletes the item |
+| Method                  | Returns                      | Description                                                           |
+| ----------------------- | ---------------------------- | --------------------------------------------------------------------- |
+| `getItem(id)`           | `Promise<T \| undefined>`    | Current value of an item, `undefined` when it does not exist          |
+| `getItems()`            | `Promise<T[]>`               | Current items of the collection                                       |
+| `getItemObservable(id)` | `Observable<T \| undefined>` | Emits the item every time it changes                                  |
+| `getItemsObservable()`  | `Observable<T[]>`            | Emits the collection every time an item changes                       |
+| `addItem(item)`         | `Promise<Partial<T>>`        | Creates the item with a generated id and sets it on the returned item |
+| `updateItem(item)`      | `Promise<Partial<T>>`        | Replaces the stored item that has the same `id`                       |
+| `setItem(item)`         | `Promise<Partial<T>>`        | `addItem` when the item has no `id`, `updateItem` otherwise           |
+| `deleteItem(id)`        | `Promise<void>`              | Deletes the item                                                      |
 
 Protected helpers for your own methods: `firestore`, `getQuery()` (the `CollectionReference`) and `getReference(id)` (the `DocumentReference`).
 

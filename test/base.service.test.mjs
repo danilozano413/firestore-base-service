@@ -60,7 +60,10 @@ test('getItemObservable emits changes', async () => {
     const { id } = await service.addItem({ title: 'watched' });
     const emissions = firstValueFrom(service.getItemObservable(id).pipe(take(2), toArray()));
     await service.updateItem({ id, title: 'watched twice' });
-    assert.deepEqual((await emissions).map((item) => item.title), ['watched', 'watched twice']);
+    assert.deepEqual(
+        (await emissions).map((item) => item.title),
+        ['watched', 'watched twice']
+    );
 });
 
 test('deleteItem removes the document', async () => {
