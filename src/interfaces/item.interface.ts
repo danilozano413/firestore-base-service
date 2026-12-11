@@ -1,4 +1,4 @@
-import { DocumentData } from '@firebase/firestore';
+import type { DocumentData } from '@angular/fire/firestore';
 
 export interface ItemInterface extends DocumentData {
     id?: string;

@@ -1,33 +1,57 @@
 {
     "name": "firestore-base-service",
-    "version": "1.2.1",
-    "description": "Base service to manage firestore items",
-    "main": "index.ts",
+    "version": "2.0.0",
+    "description": "Base Angular service to manage Cloud Firestore items with AngularFire",
+    "type": "module",
+    "main": "dist/index.js",
+    "module": "dist/index.js",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "default": "./dist/index.js"
+        }
+    },
+    "sideEffects": false,
+    "files": [
+        "dist"
+    ],
     "scripts": {
-        "test": "echo \"Error: no test specified\" && exit 1",
-        "publish": "np --no-tests"
+        "build": "tsc -p tsconfig.json",
+        "prepare": "npm run build",
+        "test": "npm run build && npx -y firebase-tools emulators:exec --only firestore --project demo-test \"node --test test/*.test.mjs\"",
+        "release": "np"
     },
     "repository": {
         "type": "git",
         "url": "git+https://github.com/danilozano413/firestore-base-service.git"
     },
     "keywords": [
+        "angular",
+        "angularfire",
         "firebase",
         "firestore",
-        "package",
+        "service",
         "item"
     ],
     "author": "Daniel Lozano",
-    "license": "Apache2",
+    "license": "Apache-2.0",
     "bugs": {
         "url": "https://github.com/danilozano413/firestore-base-service/issues"
     },
     "homepage": "https://github.com/danilozano413/firestore-base-service#readme",
-    "dependencies": {
-        "@angular/fire": ">=7",
-        "@angular/core": ">=8",
-        "@firebase/firestore": ">=3",
-        "np": ">=7.7.0",
-        "rxjs": ">=7.8.0"
+    "peerDependencies": {
+        "@angular/core": ">=14",
+        "@angular/fire": ">=7.5",
+        "rxjs": ">=7"
+    },
+    "devDependencies": {
+        "@angular/compiler": "^22.3.3",
+        "@angular/core": "^22.0.0",
+        "@angular/fire": "^22.0.0",
+        "firebase": "^13.0.0",
+        "np": "^11.0.0",
+        "rxjs": "~7.8.0",
+        "typescript": "~6.0.0"
     }
 }
