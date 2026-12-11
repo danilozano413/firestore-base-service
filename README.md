@@ -87,7 +87,7 @@ npm test   # builds and runs the tests against the Firestore emulator (needs Jav
 
 ## Related
 
-Server-side tools for the same Firestore data: [firebase-firestore-export](https://github.com/danilozano413/firebase-firestore-export), [firebase-firestore-import](https://github.com/danilozano413/firebase-firestore-import) and [firebase-backup](https://github.com/danilozano413/firebase-backup).
+Server-side tools for the same Firestore data: [firebase-firestore-export](https://github.com/danilozano413/firebase-firestore-export), [firebase-firestore-import](https://github.com/danilozano413/firebase-firestore-import) and [firebase-project-backup](https://github.com/danilozano413/firebase-project-backup).
 
 ## License
 
