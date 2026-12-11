@@ -1,6 +1,6 @@
 {
     "name": "firestore-base-service",
-    "version": "1.2.1",
+    "version": "2.0.0",
     "description": "Base Angular service to manage Cloud Firestore items with AngularFire",
     "type": "module",
     "main": "dist/index.js",
