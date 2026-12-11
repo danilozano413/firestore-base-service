@@ -22,6 +22,8 @@ import type { ItemInterface } from '../../interfaces/item.interface.js';
  * The Firestore instance is taken from the injector with `inject()`, so subclasses do not need
  * a constructor and the service must be created by Angular (or inside an injection context).
  */
+// The `any` default is part of the published API: narrowing it would break `extends BaseService` without a type argument.
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export abstract class BaseService<T extends ItemInterface = any> {
     /** Path of the Firestore collection that stores the items. */
     protected abstract readonly itemType: string;
